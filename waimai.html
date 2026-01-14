@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外卖代运营专家 - 让您的店铺订单翻倍</title>
+    <style>
+        /* --- 全局样式 --- */
+        :root {
+            --primary-color: #ffb800; /* 美团黄风格，或者是 #0099ff 饿了么蓝 */
+            --secondary-color: #ff3d00;
+            --text-dark: #333;
+            --text-gray: #666;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 导航栏 --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        .logo span { color: var(--text-dark); }
+
+        .nav-btn {
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .nav-btn:hover { opacity: 0.9; }
+
+        /* --- 首屏 Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff 100%);
+            padding: 60px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span { color: var(--secondary-color); }
+        
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .features-check {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        .check-item::before {
+            content: '✔';
+            color: green;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        /* --- 表单样式 --- */
+        .lead-form-card {
+            flex: 0 0 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .lead-form-card h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 14px; color: var(--text-gray); }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: #e63900; }
+
+        /* --- 痛点部分 --- */
+        .section { padding: 80px 5%; text-align: center; }
+        .bg-light { background-color: var(--bg-light); }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            color: var(--text-gray);
+            margin-bottom: 50px;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .pain-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .pain-card:hover { transform: translateY(-5px); }
+        .pain-icon { font-size: 40px; margin-bottom: 15px; }
+        .pain-card h4 { margin-bottom: 10px; font-size: 18px; }
+        .pain-card p { font-size: 14px; color: var(--text-gray); }
+
+        /* --- 服务内容 --- */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        .service-num {
+            font-size: 40px;
+            font-weight: bold;
+            color: #eee;
+            margin-right: 15px;
+            line-height: 1;
+        }
+        .service-content h4 { font-size: 20px; margin-bottom: 8px; }
+        .service-content p { color: var(--text-gray); font-size: 14px; }
+
+        /* --- 案例数据 --- */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .stat-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        .stat-box h4 { margin-bottom: 15px; color: var(--text-gray); }
+        .stat-number { font-size: 48px; color: var(--secondary-color); font-weight: bold; }
+        .stat-label { color: #666; font-size: 14px; }
+        .up-arrow { color: green; font-size: 12px; }
+
+        /* --- 底部 --- */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 50px 5% 20px;
+            text-align: center;
+        }
+        .footer-info { margin-bottom: 20px; }
+        .copyright { font-size: 12px; border-top: 1px solid #333; padding-top: 20px; }
+
+        /* --- 移动端适配 --- */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 32px; }
+            .lead-form-card { flex: 0 0 100%; margin-top: 30px; }
+            .hero { padding-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="logo">🔥 爆单<span>代运营</span></div>
+        <a href="#contact" class="nav-btn">免费诊断店铺</a>
+    </header>
+
+    <!-- 首屏 Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>不懂运营？没时间管？<br><span>专业代运营</span> 让单量飞起来</h1>
+            <p>专注美团/饿了么店铺代运营，数据驱动，效果付费。7天见效，无效退款。</p>
+            
+            <div class="features-check">
+                <div class="check-item">专业团队</div>
+                <div class="check-item">数据透明</div>
+                <div class="check-item">提升排名</div>
+            </div>
+        </div>
+
+        <!-- 这里的表单是接单的核心 -->
+        <div class="lead-form-card" id="contact">
+            <h3>免费获取《店铺诊断报告》</h3>
+            <form id="orderForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>联系人姓名</label>
+                    <input type="text" placeholder="请输入您的称呼" required id="name">
+                </div>
+                <div class="form-group">
+                    <label>联系电话 (微信同号)</label>
+                    <input type="tel" placeholder="方便我们要接收诊断报告" required id="phone">
+                </div>
+                <div class="form-group">
+                    <label>店铺名称</label>
+                    <input type="text" placeholder="请输入您的外卖店名" id="shopName">
+                </div>
+                <div class="form-group">
+                    <label>主营平台</label>
+                    <select id="platform">
+                        <option value="meituan">美团外卖</option>
+                        <option value="eleme">饿了么</option>
+                        <option value="both">双平台</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">立即申请免费诊断</button>
+                <p style="font-size:12px; color:#999; text-align:center; margin-top:10px;">我们承诺信息严格保密</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- 痛点分析 -->
+    <section class="section bg-light">
+        <h2 class="section-title">您的店铺是否遇到这些问题？</h2>
+        <p class="section-subtitle">90%的餐饮老板都在为这些问题头疼</p>
+        
+        <div class="pain-grid">
+            <div class="pain-card">
+                <div class="pain-icon">📉</div>
+                <h4>曝光量低</h4>
+                <p>无论怎么做活动，店铺排名始终靠后，客户根本看不到。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">👁️</div>
+                <h4>进店率低</h4>
+                <p>有人看到但没人点进来，店铺装修和菜单图片缺乏吸引力。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">🛑</div>
+                <h4>转化率差</h4>
+                <p>进店了却不下单，菜单结构混乱，缺乏爆款引导。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">🤬</div>
+                <h4>差评困扰</h4>
+                <p>不懂如何处理恶意差评，导致店铺评分下降，权重降低。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的服务 -->
+    <section class="section">
+        <h2 class="section-title">全托管式运营服务</h2>
+        <p class="section-subtitle">从开店到爆单，我们为您搞定所有环节</p>
+
+        <div class="service-grid">
+            <div class="service-item">
+                <div class="service-num">01</div>
+                <div class="service-content">
+                    <h4>店铺视觉装修</h4>
+                    <p>专业美工设计，打造高转化的菜单图、海报、Logo，提升进店下单率。</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-num">02</div>
+                <div class="service-content">
+                    <h4>竞对数据分析</h4>
+                    <p>分析商圈Top商家数据，制定精准的定价策略和流量获取方案。</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-num">03</div>
+                <div class="service-content">
+                    <h4>营销活动策划</h4>
+                    <p>满减、折扣、会员红包，科学设置活动门槛，保利润同时拉流量。</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-num">04</div>
+                <div class="service-content">
+                    <h4>评价口碑管理</h4>
+                    <p>24小时监控评价，专业话术回复差评，申诉恶意评价，提升评分。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例/数据 -->
+    <section class="section bg-light">
+        <h2 class="section-title">数据说话，效果见证</h2>
+        <p class="section-subtitle">某快餐店合作首月数据对比</p>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <h4>月订单量</h4>
+                <div class="stat-number">120 <span style="font-size:20px; color:#999;">➡</span> 3,450</div>
+                <p class="stat-label">单量增长 2800% <span class="up-arrow">▲</span></p>
+            </div>
+            <div class="stat-box">
+                <h4>店铺评分</h4>
+                <div class="stat-number">3.8 <span style="font-size:20px; color:#999;">➡</span> 4.7</div>
+                <p class="stat-label">权重显著提升 <span class="up-arrow">▲</span></p>
+            </div>
+            <div class="stat-box">
+                <h4>月营业额</h4>
+                <div class="stat-number">¥8k <span style="font-size:20px; color:#999;">➡</span> ¥9.2w</div>
+                <p class="stat-label">利润率提升 15% <span class="up-arrow">▲</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部CTA -->
+    <section class="section" style="background: var(--primary-color);">
+        <h2 class="section-title" style="color:white;">不想再看着对手爆单？</h2>
+        <p style="color:white; margin-bottom:30px;">立即预约资深运营专家，每日仅限前10名免费诊断</p>
+        <a href="#contact" style="background:white; color:var(--text-dark); padding:15px 40px; border-radius:30px; font-weight:bold; font-size:18px;">立即咨询</a>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <h3>🔥 爆单代运营</h3>
+            <p>联系电话：138-xxxx-xxxx</p>
+            <p>公司地址：某某市某某区互联网产业园A座</p>
+        </div>
+        <div class="copyright">
+            &copy; 2023 外卖代运营服务商 版权所有
+        </div>
+    </footer>
+
+    <!-- 简单的交互脚本 -->
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // 阻止表单默认提交跳转
+            
+            // 获取输入值
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const shopName = document.getElementById('shopName').value;
+            
+            // 简单验证
+            if(phone.length < 11) {
+                alert('请输入正确的手机号码');
+                return;
+            }
+
+            // 这里通常需要接入后端API，这里仅做演示
+            console.log("新客户线索：", { name, phone, shopName });
+            
+            alert('提交成功！\n我们的运营专家将在30分钟内联系您：' + phone + '\n请保持电话畅通。');
+            
+            // 清空表单
+            document.getElementById('orderForm').reset();
+        }
+    </script>
+</body>
+</html>
